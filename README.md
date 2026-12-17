@@ -43,7 +43,42 @@ To find the smallest No. from an array. Apparatus required: 8085 Simulator, PC.
 10. Store the content of the Accumulator in a desired memory location (e.g., 4300H).
 11. End the program.
 ## Program:
+
+## Find largest Number From an array
+
+LXI H,8000H   ; Point to first number
+MOV A,M       ; A = first number
+INX H
+MOV B,M       ; B = second number
+CMP B
+JC STORE      ; If A < B, A is smaller
+MOV A,B       ; Else B is smaller
+STORE: STA 8002H
+HLT
+
+## Find smallest No. from an array.
+
+LXI H,8000H   ; Point to first number
+MOV A,M       ; A = first number
+INX H
+MOV B,M       ; B = second number
+CMP B
+JC LARGER     ; If A < B, update with B
+JMP STORE
+LARGER: MOV A,B
+STORE: STA 8002H
+HLT
+
 ## output:
+
+## Find largest Number From an array
+
+<img width="1919" height="912" alt="Screenshot 2025-08-22 174810" src="https://github.com/user-attachments/assets/803a3335-17f4-4ca4-8a45-873d80366b13" />
+
+## Find smallest No. from an array.
+
+<img width="1919" height="917" alt="Screenshot 2025-08-22 175514" src="https://github.com/user-attachments/assets/577308a9-b8d4-42bc-aaaa-1aef865e3661" />
+
 ## Result:
 Thus the program to find smallest number in an array was executed.
 
